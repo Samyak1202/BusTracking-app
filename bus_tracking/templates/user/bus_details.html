@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Status</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Live Bus Status</h2>
+
+  <p>Status: <span id="status" class="status"></span></p>
+  <p>Latitude: <span id="lat"></span></p>
+  <p>Longitude: <span id="lng"></span></p>
+</div>
+
+<script>
+function fetchStatus() {
+  fetch("/buses/live/{{ status.bus.id }}/")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("status").innerText = data.status;
+      document.getElementById("lat").innerText = data.latitude;
+      document.getElementById("lng").innerText = data.longitude;
+    });
+}
+
+setInterval(fetchStatus, 5000);
+fetchStatus();
+</script>
+
+</body>
+</html>

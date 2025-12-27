@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Operator Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Operator Dashboard</h2>
+
+  <a href="/Operator/add-bus/">
+    <button>Add Bus</button>
+  </a>
+
+  <a href="/Operator/logout/">
+    <button style="background:red;">Logout</button>
+  </a>
+
+  <hr>
+
+  {% for bus in buses %}
+    <div class="bus-card">
+      <p><strong>{{ bus.bus_number }}</strong></p>
+      <p>{{ bus.source }} → {{ bus.destination }}</p>
+
+      <a href="/Operator/update-status/{{ bus.id }}/">
+        <button>Update Status</button>
+      </a>
+
+      <a href="/Operator/delete-bus/{{ bus.id }}/"
+         onclick="return confirm('Are you sure?');">
+        <button style="background:#dc2626;">Delete</button>
+      </a>
+    </div>
+  {% empty %}
+    <p>No buses added yet.</p>
+  {% endfor %}
+</div>
+
+</body>
+</html>

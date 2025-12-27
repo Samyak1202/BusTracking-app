@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Available Buses</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Available Buses</h2>
+
+  {% for bus in buses %}
+  <div class="bus-card" onclick="location.href='/bus/{{ bus.id }}/'">
+    <p><strong>Bus No:</strong> {{ bus.bus_number }}</p>
+    <p>{{ bus.source }} → {{ bus.destination }}</p>
+    <p>Departure: {{ bus.departure_time }}</p>
+  </div>
+  {% empty %}
+    <p>No buses found</p>
+  {% endfor %}
+</div>
+
+</body>
+</html>
